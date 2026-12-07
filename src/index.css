@@ -1,0 +1,38 @@
+/* デザイントークン：色・文字・余白・角丸はここで定義した値だけを使う */
+:root {
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #1f2937;
+  --color-text-muted: #4b5563;
+  --color-border: #d1d5db;
+  --color-primary: #2563eb;
+  --color-primary-text: #ffffff;
+  --color-error: #b91c1c;
+
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 24px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-md: 8px;
+
+  font-family: 'Noto Sans JP', system-ui, sans-serif;
+  font-size: var(--font-size-md);
+  line-height: 1.7;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
