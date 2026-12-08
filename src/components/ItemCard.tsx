@@ -7,7 +7,7 @@ export function ItemCard({ item }: { item: Item }) {
   return (
     <Link to={`/items/${item.id}`} className="card">
       <div className="card-image" aria-hidden="true">
-        {item.image_url ? <img src={item.image_url} alt="" /> : item.category.slice(0, 2)}
+        {item.image_url ? <img src={item.image_url} alt="" /> : item.category}
       </div>
       <div className="card-body">
         <strong>{item.title}</strong>

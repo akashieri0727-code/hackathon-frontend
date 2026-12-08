@@ -181,8 +181,20 @@ button:disabled {
   background: var(--color-placeholder);
 }
 
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .detail-image {
-  max-width: 480px;
   border-radius: var(--radius-md);
 }
 
