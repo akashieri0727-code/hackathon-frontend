@@ -8,10 +8,15 @@
   --color-primary: #2563eb;
   --color-primary-text: #ffffff;
   --color-error: #b91c1c;
+  --color-accent: #15803d;
+  --color-accent-bg: #dcfce7;
+  --color-notice-bg: #eff6ff;
+  --color-placeholder: #e5e7eb;
 
   --font-size-sm: 14px;
   --font-size-md: 16px;
   --font-size-lg: 24px;
+  --font-size-xl: 28px;
 
   --space-1: 4px;
   --space-2: 8px;
