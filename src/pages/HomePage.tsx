@@ -18,9 +18,24 @@ export function HomePage() {
     [facultyId, category, query],
   )
   const bundles = useAsync(() => api.bundles(), [])
+  const recommendations = useAsync(() => api.recommendations(), [])
 
   return (
     <div className="stack">
+      {recommendations.data && recommendations.data.length > 0 && (
+        <section className="stack">
+          <h2>あなたへのおすすめ</h2>
+          <div className="grid">
+            {recommendations.data.map((r) => (
+              <div key={r.item.id} className="stack recommendation">
+                <ItemCard item={r.item} />
+                <span className="muted small">{r.reason}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {bundles.data && bundles.data.length > 0 && (
         <section className="stack">
           <h2>セット</h2>

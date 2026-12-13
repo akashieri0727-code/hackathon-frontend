@@ -32,7 +32,13 @@ export type Item = {
 export type ItemDetail = Item & {
   seller: { id: number; display_name: string; faculty_id: number | null; grade: number | null }
   history: { item_id: number; seller_faculty_id: number | null; seller_grade: number | null; created_at: string }[]
+  /** 教師なし学習で分けたグループ（例: 「電気ケトル・電子レンジ・炊飯器」） */
+  group_name: string | null
 }
+
+export type PriceEstimate = { predicted_price: number; group_name: string | null }
+export type Recommendation = { item: Item; reason: string }
+type ItemDraft = { title: string; category: string; item_condition: Condition }
 
 export type Bundle = {
   id: number
@@ -154,6 +160,13 @@ export const api = {
   createOrder: (body: { item_id?: number; bundle_id?: number; spot_id: number; handover_at: string }) =>
     post<Order>('/orders', body),
   updateOrder: (id: number, status: 'completed' | 'cancelled') => patch<Order>(`/orders/${id}`, { status }),
+
+  // 機械学習（価格の目安・似ている商品・おすすめ）と Gemini（説明文の下書き）
+  estimatePrice: (body: ItemDraft) => post<PriceEstimate>('/ai/price-estimate', body),
+  draftDescription: (body: ItemDraft & { target_faculty_id: number | null }) =>
+    post<{ description: string }>('/ai/description', body),
+  similarItems: (id: number) => request<Item[]>(`/ai/items/${id}/similar`),
+  recommendations: () => request<Recommendation[]>('/ai/recommendations'),
 }
 
 export const yen = (price: number) => `¥${price.toLocaleString('ja-JP')}`

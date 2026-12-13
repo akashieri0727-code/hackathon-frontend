@@ -1,5 +1,6 @@
 import { useParams } from 'react-router'
 import { api, CONDITIONS, yen } from '../api'
+import { ItemCard } from '../components/ItemCard'
 import { PurchaseForm } from '../components/PurchaseForm'
 import { ErrorMessage, Loading } from '../components/Status'
 import { useAsync } from '../hooks'
@@ -11,6 +12,7 @@ export function ItemPage() {
   const id = Number(useParams().id)
   const { profile, facultyName } = useSession()
   const { data: item, error, loading } = useAsync(() => api.item(id), [id])
+  const similar = useAsync(() => api.similarItems(id), [id])
 
   if (loading) return <Loading />
   if (!item) return <ErrorMessage message={error} />
@@ -24,7 +26,7 @@ export function ItemPage() {
         <h1>{item.title}</h1>
         <p className="price large">{yen(item.price)}</p>
         {item.predicted_price != null && (
-          <p className="muted small">相場の目安: {yen(item.predicted_price)}</p>
+          <p className="muted small">AIによる価格の目安: {yen(item.predicted_price)}</p>
         )}
         <dl className="facts">
           <dt>対象</dt>
@@ -63,6 +65,17 @@ export function ItemPage() {
           <PurchaseForm target={{ item_id: item.id }} price={item.price} />
         )}
       </div>
+      {similar.data && similar.data.length > 0 && (
+        <section className="stack detail-wide">
+          <h2>似ている商品</h2>
+          {item.group_name && <p className="muted small">AIが分けたグループ: {item.group_name} など</p>}
+          <div className="grid">
+            {similar.data.map((s) => (
+              <ItemCard key={s.id} item={s} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   )
 }
